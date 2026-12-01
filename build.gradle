@@ -8,7 +8,7 @@ plugins {
 // Fused Critical 的暴击核心（Forge 1.20.1 分支）。
 // 独立 mod：modid = fusedcritical，注册暴击率 / 暴击伤害属性并完成结算。
 // 宿主 Fused Critical Tuning 以 jarJar 坐标依赖内嵌本构件，本仓库同时充当它的 maven 源。
-version = '1.0.0'
+version = '1.0.1'
 group = 'com.xlxyvergil'
 
 base {

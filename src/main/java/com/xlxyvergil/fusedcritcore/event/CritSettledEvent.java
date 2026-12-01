@@ -1,5 +1,6 @@
 package com.xlxyvergil.fusedcritcore.event;
 
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.eventbus.api.Event;
 
@@ -9,16 +10,18 @@ public class CritSettledEvent extends Event {
 
     private final LivingEntity attacker;
     private final LivingEntity target;
+    private final DamageSource source;
     private final float originalAmount;
     private final float finalAmount;
     private final int tier;
     private final double multiplier;
 
-    public CritSettledEvent(LivingEntity attacker, LivingEntity target, float originalAmount,
-                            float finalAmount, int tier, double multiplier) {
+    public CritSettledEvent(LivingEntity attacker, LivingEntity target, DamageSource source,
+                            float originalAmount, float finalAmount, int tier, double multiplier) {
         super();
         this.attacker = attacker;
         this.target = target;
+        this.source = source;
         this.originalAmount = originalAmount;
         this.finalAmount = finalAmount;
         this.tier = tier;
@@ -32,6 +35,12 @@ public class CritSettledEvent extends Event {
 
     public LivingEntity getTarget() {
         return target;
+    }
+
+    // 本次命中的伤害来源，与后续 LivingDamageEvent 里的是同一个实例。
+    // 宿主据此把档位绑定到「哪一次命中」，而不是只按目标配对（同 tick 内被多次命中时不会串号）。
+    public DamageSource getSource() {
+        return source;
     }
 
     // 护甲结算前的原始伤害

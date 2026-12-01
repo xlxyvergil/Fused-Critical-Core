@@ -42,7 +42,8 @@ public final class CritSettlement {
 
         // amount 是护甲前的原始值，只在此结算；宿主据此显示伤害数字
         MinecraftForge.EVENT_BUS.post(
-                new CritSettledEvent(attacker, target, original, event.getAmount(), tier, multiplier));
+                new CritSettledEvent(attacker, target, event.getSource(), original, event.getAmount(), tier,
+                        multiplier));
     }
 
     // 读取攻击者的暴击参数；无攻击者用默认值，属性未绑定返回 null
