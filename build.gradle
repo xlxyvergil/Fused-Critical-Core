@@ -1,0 +1,87 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+// Fused Critical 的暴击核心（Forge 1.20.1 分支）。
+// 独立 mod：modid = fusedcritical，注册暴击率 / 暴击伤害属性并完成结算。
+// 宿主 Fused Critical Tuning 以 jarJar 坐标依赖内嵌本构件，本仓库同时充当它的 maven 源。
+version = '1.0.0'
+group = 'com.xlxyvergil'
+
+base {
+    archivesName = 'fusedcrit-core'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods { fusedcritcore { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run')
+            mods { fusedcritcore { source sourceSets.main } }
+        }
+    }
+}
+
+repositories {
+    maven { url = 'https://maven.blamejared.com' }
+    flatDir { dirs "${rootDir}/libs" }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.4.13"
+    compileOnly fg.deobf("blank:ApothicAttributes-1.20.1:1.3.7")
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    inputs.property 'version', project.version
+    filesMatching(['META-INF/mods.toml']) {
+        expand 'version': project.version
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'   : 'fusedcrit-core',
+                'Specification-Vendor'  : 'xlxyvergil',
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': archiveVersion,
+                'Implementation-Vendor' : 'xlxyvergil',
+                'FMLModType'            : 'MOD',
+                'Automatic-Module-Name' : 'com.xlxyvergil.fusedcritcore',
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifact jar
+            // 与 1.21.1 分支的核心里二进制不同，artifactId 带 MC 版本区分
+            artifactId = 'fusedcrit-core-1.20.1'
+            groupId = 'com.xlxyvergil'
+        }
+    }
+    repositories {
+        // 发布到 maven 分支的 git worktree（默认 ../maven-branch，可用 -PmavenBranchDir 覆盖）
+        maven {
+            name = 'fusedcritMavenBranch'
+            url = uri(providers.gradleProperty('mavenBranchDir').getOrElse("${rootDir}/../maven-branch"))
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
