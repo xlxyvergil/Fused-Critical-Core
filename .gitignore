@@ -1,0 +1,9 @@
+# 构建产物
+build/
+run/
+.gradle/
+localrepo/
+# IDE
+.idea/
+.vscode/
+*.iml
