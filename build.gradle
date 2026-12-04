@@ -8,7 +8,7 @@ plugins {
 // Fused Critical 的暴击核心（Forge 1.20.1 分支）。
 // 独立 mod：modid = fusedcritical，注册暴击率 / 暴击伤害属性并完成结算。
 // 宿主 Fused Critical Tuning 以 jarJar 坐标依赖内嵌本构件，本仓库同时充当它的 maven 源。
-version = '1.0.2'
+version = '1.0.3'
 group = 'com.xlxyvergil'
 
 base {
@@ -41,11 +41,11 @@ dependencies {
     compileOnly fg.deobf("blank:ApothicAttributes-1.20.1:1.3.7")
 }
 
+// mods.toml 的 version 是字面值，必须与本文件的 version 手工保持一致（改一处就要改两处）。
+// 不要改回 ${file.jarVersion}：dev run 下模组以 classes 目录加载、没有 MANIFEST，
+// jarVersion 会回退成 "0.0NONE"，而下游模组用 [1.0,) 硬依赖本库，会导致下游被拒载。
 tasks.named('processResources', ProcessResources).configure {
     inputs.property 'version', project.version
-    filesMatching(['META-INF/mods.toml']) {
-        expand 'version': project.version
-    }
 }
 
 tasks.named('jar', Jar).configure {

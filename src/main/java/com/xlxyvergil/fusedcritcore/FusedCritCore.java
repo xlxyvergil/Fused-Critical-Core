@@ -12,6 +12,12 @@ public final class FusedCritCore {
     // 核心 modid：沿用 fusedcritical，属性命名空间与现有存档、语言文件键保持不变
     public static final String MODID = "fusedcritical";
 
+    // Forge 1.20.1 的 FMLModContainer 只做 getDeclaredConstructor()（无参）反射实例化，
+    // 注入式构造器要到 1.20.2+/NeoForge 才支持，因此这里必须有无参构造器。
+    public FusedCritCore() {
+        this(FMLJavaModLoadingContext.get());
+    }
+
     public FusedCritCore(FMLJavaModLoadingContext context) {
         CoreAttributes.ATTRIBUTES.register(context.getModEventBus());
     }
