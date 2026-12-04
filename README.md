@@ -7,8 +7,8 @@
 
 | Minecraft | 坐标 |
 | --- | --- |
-| 1.20.1 | `com.xlxyvergil:fusedcrit-core-1.20.1:1.0.0` |
-| 1.21.1 | `com.xlxyvergil:fusedcrit-core-1.21.1:1.0.0` |
+| 1.20.1 | `com.xlxyvergil:fusedcrit-core-1.20.1:1.0.3` |
+| 1.21.1 | `com.xlxyvergil:fusedcrit-core-1.21.1:1.0.2` |
 
 ## 消费方式（1.20.1 Forge 示例）
 
