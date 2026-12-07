@@ -7,7 +7,8 @@ plugins {
 // Fused Critical 的暴击核心（NeoForge 1.21.1 分支）。
 // 独立 mod：modid = fusedcritical，注册暴击率 / 暴击伤害属性并完成结算。
 // 宿主 Fused Critical Tuning 以 jarJar 坐标依赖内嵌本构件，本仓库同时充当它的 maven 源。
-version = '1.0.2'
+// 版本号唯一来源：gradle.properties 的 mod_version（1.20.1 / 1.21.1 两个分支必须一致）。
+version = project.mod_version
 group = 'com.xlxyvergil'
 
 base {
@@ -27,6 +28,10 @@ neoForge {
 }
 
 tasks.named('jar', Jar).configure {
+    // 出货文件名统一为 fusedcrit-core-<mod_version>-<minecraft_version>.jar：
+    // CI 对文件名做硬校验，CurseForge 的 displayName 直接取这个名字。
+    // maven 发布时 Gradle 仍按 <artifactId>-<version>.jar 落盘，坐标不受影响。
+    archiveVersion.set("${project.version}-${project.minecraft_version}".toString())
     manifest {
         attributes([
                 'Specification-Title'   : 'fusedcrit-core',

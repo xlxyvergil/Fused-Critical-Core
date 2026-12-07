@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/xlxyvergil/fused-critical/issues"
 
 [[mods]]
 modId="fusedcritical"
-version="1.0.2"
+version="1.0.3"
 displayName="Fused Critical Core"
 authors="xlxyvergil"
 description='''
