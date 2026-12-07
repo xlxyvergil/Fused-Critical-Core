@@ -246,11 +246,14 @@ jobs:
             echo "::error::could not resolve CurseForge game version ids for ${mc} / ${loader_name} / environment (client=${client_id:-?} server=${server_id:-?})"
             exit 1
           fi
-          # 核心本身不强制依赖任何 CurseForge 项目：宿主模组用 jarJar 内嵌它，
-          # 所以这里不给 requiredDependency（会导致玩家重复装两份）。
-          # 之后若要挂关系，Upload API 只接受 slug + type：
-          #   {"slug": "apothic-attributes", "type": "optionalDependency"}
-          relations='[]'
+          # Upload API 的 relations.projects 最少要 1 项：给空数组会 HTTP 400
+          # （"Array item count 0 is less than minimum count of 1"），所以必须挂一条。
+          # 指向宿主模组 Fused Critical（slug fused-critical，project 1678871）为「可选」：
+          # 核心由宿主以 jarJar 内嵌，玩家不需要单独装，因此不能标 requiredDependency
+          # （会让玩家重复装两份）。Upload API 只接受 slug + type 两个字段。
+          relations='[
+            {"slug": "fused-critical", "type": "optionalDependency"}
+          ]'
           meta=$(jq -n --arg cl "$changelog" --arg name "$name" --arg rt "$release_type" \
             --argjson rel "$relations" \
             --argjson mid "$mc_id" --argjson lid "$loader_id" --argjson cid "$client_id" --argjson sid "$server_id" \
