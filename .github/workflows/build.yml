@@ -246,18 +246,13 @@ jobs:
             echo "::error::could not resolve CurseForge game version ids for ${mc} / ${loader_name} / environment (client=${client_id:-?} server=${server_id:-?})"
             exit 1
           fi
-          # Upload API 的 relations.projects 最少要 1 项：给空数组会 HTTP 400
-          # （"Array item count 0 is less than minimum count of 1"），所以必须挂一条。
-          # 指向宿主模组 Fused Critical（slug fused-critical，project 1678871）为「可选」：
-          # 核心由宿主以 jarJar 内嵌，玩家不需要单独装，因此不能标 requiredDependency
-          # （会让玩家重复装两份）。Upload API 只接受 slug + type 两个字段。
-          relations='[
-            {"slug": "fused-critical", "type": "optionalDependency"}
-          ]'
+          # 核心不挂任何「相关项目」：它不依赖任何 CurseForge 项目（只依赖加载器与 MC），
+          # 也不该指向宿主模组。Upload API 收到 relations.projects 空数组会 400 拒绝
+          # （"Array item count 0 is less than minimum count of 1"），
+          # 所以元数据里干脆不带 relations 字段——字段本身是可选的。
           meta=$(jq -n --arg cl "$changelog" --arg name "$name" --arg rt "$release_type" \
-            --argjson rel "$relations" \
             --argjson mid "$mc_id" --argjson lid "$loader_id" --argjson cid "$client_id" --argjson sid "$server_id" \
-            '{changelog:$cl, changelogType:"markdown", displayName:$name, gameVersions:[$mid,$lid,$cid,$sid], releaseType:$rt, isMarkedForManualRelease:false, relations:{projects:$rel}}')
+            '{changelog:$cl, changelogType:"markdown", displayName:$name, gameVersions:[$mid,$lid,$cid,$sid], releaseType:$rt, isMarkedForManualRelease:false}')
           meta_file=$(mktemp)
           printf '%s' "$meta" > "$meta_file"
           upload() {
