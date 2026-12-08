@@ -205,7 +205,7 @@ jobs:
       # ---- 自动上传到 CurseForge ----
       # 未配置 Secrets/Variables 时自动跳过，不影响 GitHub Release。
       # 需要：secret CURSEFORGE_TOKEN（CurseForge 账号 API Token）
-      #       variable CURSEFORGE_PROJECT_ID（Fused Critical Core 项目页的数字 id）
+      #       variable CURSEFORGE_PROJECT_ID（Fused Critical 项目页的数字 id，slug fused-critical）
       #       variable RELEASE_TYPE（release / beta / alpha，缺省 release）
       - name: Upload to CurseForge
         id: curseforge
