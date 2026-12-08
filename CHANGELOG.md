@@ -3,6 +3,12 @@
 发布脚本（`.github/workflows/build.yml`）只取本文件中与标签 / 版本号对应的 `## ` 段落作为
 GitHub Release 与 CurseForge 的 changelog，请按版本段落维护。
 
+## 1.0.4
+
+- Display name is now `Fused Critical` (was `Fused Critical Core`), matching the CurseForge project name.
+- Source repository renamed to `xlxyvergil/Fused-Critical-Core`; the issue tracker link points there.
+- No behaviour change: `fusedcritical:crit_chance` / `fusedcritical:crit_damage` and the tiered settlement are untouched.
+
 ## 1.0.3
 
 - Mod description rewritten in English, and it no longer states that the core ships as a jar-in-jar: it is installed as a standalone mod next to a host such as Fused Critical Tuning.
