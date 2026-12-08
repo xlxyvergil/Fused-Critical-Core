@@ -5,11 +5,12 @@ issueTrackerURL="https://github.com/xlxyvergil/fused-critical/issues"
 
 [[mods]]
 modId="fusedcritical"
-version="1.0.3"
+version="1.0.4"
 displayName="Fused Critical Core"
 authors="xlxyvergil"
 description='''
-统一暴击核心。注册暴击率 / 暴击伤害属性并接管暴击结算，作为独立 mod 安装，与 Fused Critical Tuning 等宿主模组配合使用；同一实例内只需要一份核心。
+Fused Critical Core: registers the crit chance / crit damage attributes and settles critical hits.
+Install it as a standalone mod next to a host mod such as Fused Critical Tuning; a single copy per instance is enough.
 '''
 
 [[dependencies.fusedcritical]]
