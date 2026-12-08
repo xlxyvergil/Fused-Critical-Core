@@ -1,4 +1,4 @@
-# fusedcrit-core
+# Fused Critical（fusedcrit-core）
 
 Fused Critical 的暴击核心 —— 一个独立的 Minecraft mod（modid `fusedcritical`）：
 注册 `fusedcritical:crit_chance` / `fusedcritical:crit_damage` 两个属性，并完成暴击抽签与倍率结算。
@@ -10,7 +10,7 @@ Fused Critical 的暴击核心 —— 一个独立的 Minecraft mod（modid `fus
 | --- | --- | --- | --- | --- |
 | `1.20.1` | 1.20.1 | Forge 47.4.13（ForgeGradle 6，JDK 17） | `gradlew build` | `com.xlxyvergil:fusedcrit-core-1.20.1:1.0.0` |
 | `1.21.1` | 1.21.1 | NeoForge 21.1.248（ModDevGradle，JDK 21） | `gradlew build` | `com.xlxyvergil:fusedcrit-core-1.21.1:1.0.0` |
-| `maven` | — | — | — | 产物仓库：`https://raw.githubusercontent.com/xlxyvergil/fusedcrit-core/maven/` |
+| `maven` | — | — | — | 产物仓库：`https://raw.githubusercontent.com/xlxyvergil/Fused-Critical-Core/maven/` |
 
 ## 发布到 maven 分支
 
@@ -35,7 +35,7 @@ repositories {
 }
 dependencies {
     // 1.21.1 的生产 jar 已是官方映射，直接引入即可
-    implementation "curse.maven:fused-critical-core-1859610:10120559"
+    implementation "curse.maven:fused-critical-1859610:10135847"
 }
 ```
 

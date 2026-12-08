@@ -1,15 +1,15 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="GPL-3.0"
-issueTrackerURL="https://github.com/xlxyvergil/fused-critical/issues"
+issueTrackerURL="https://github.com/xlxyvergil/Fused-Critical-Core/issues"
 
 [[mods]]
 modId="fusedcritical"
-version="1.0.3"
-displayName="Fused Critical Core"
+version="1.0.4"
+displayName="Fused Critical"
 authors="xlxyvergil"
 description='''
-Fused Critical Core: registers the crit chance / crit damage attributes and settles critical hits.
+Fused Critical: registers the crit chance / crit damage attributes and settles critical hits.
 Install it as a standalone mod next to a host mod such as Fused Critical Tuning; a single copy per instance is enough.
 '''
 
