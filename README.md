@@ -2,7 +2,7 @@
 
 Fused Critical 的暴击核心 —— 一个独立的 Minecraft mod（modid `fusedcritical`）：
 注册 `fusedcritical:crit_chance` / `fusedcritical:crit_damage` 两个属性，并完成暴击抽签与倍率结算。
-宿主 mod（Fused Critical Tuning）通过 jarJar 坐标依赖内嵌本构件。
+宿主 mod（Fused Critical Tuning）在编译期按 CurseForge 坐标依赖本构件，运行时由玩家把本构件作为独立 mod 安装。
 
 ## 分支
 
@@ -22,19 +22,20 @@ gradlew :publish
 # 提交并推送产物
 ```
 
-宿主侧依赖写法（1.20.1）：
+宿主侧依赖写法（1.21.1）：本构件已上架 CurseForge（project 1859610），宿主按 curse.maven 坐标在编译期依赖，
+运行时由玩家把本构件作为独立 mod 安装，不再 jarJar 内嵌。
 
 ```groovy
 repositories {
     maven {
-        url = uri("https://raw.githubusercontent.com/xlxyvergil/fusedcrit-core/maven/")
-        content { includeGroup "com.xlxyvergil" }
+        name = "CurseForge"
+        url = "https://www.cursemaven.com"
+        content { includeGroup "curse.maven" }
     }
 }
 dependencies {
-    jarJar(implementation(fg.deobf("com.xlxyvergil:fusedcrit-core-1.20.1:1.0.0"))) {
-        jarJar.ranged(it, "[1.0,2.0)")
-    }
+    // 1.21.1 的生产 jar 已是官方映射，直接引入即可
+    implementation "curse.maven:fused-critical-core-1859610:10120559"
 }
 ```
 
