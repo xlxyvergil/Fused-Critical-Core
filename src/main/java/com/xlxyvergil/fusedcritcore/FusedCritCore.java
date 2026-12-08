@@ -5,7 +5,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 // 统一暴击核心：只负责注册暴击属性并结算暴击，不读任何配置文件。
-// 由使用方以 jar-in-jar 形式内嵌，FML 的 JarJarSelector 保证只加载一份。
+// 作为独立 mod 由玩家安装；宿主模组只在编译期按 CurseForge 坐标依赖它，不再内嵌。
 @Mod(FusedCritCore.MODID)
 public final class FusedCritCore {
 
