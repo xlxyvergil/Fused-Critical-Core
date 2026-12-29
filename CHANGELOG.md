@@ -3,6 +3,11 @@
 发布脚本（`.github/workflows/build.yml`）只取本文件中与标签 / 版本号对应的 `## ` 段落作为
 GitHub Release 与 CurseForge 的 changelog，请按版本段落维护。
 
+## 1.0.5
+
+- Added `CritParametersEvent` on the game event bus before the critical tier roll. Listeners can adjust critical chance and damage for this hit without changing entity attributes.
+- Exposes base critical chance, original and current parameters, attacker, target and damage source. The existing `CritSettledEvent` and tier lookup remain available.
+
 ## 1.0.4
 
 - Display name is now `Fused Critical` (was `Fused Critical Core`), matching the CurseForge project name.

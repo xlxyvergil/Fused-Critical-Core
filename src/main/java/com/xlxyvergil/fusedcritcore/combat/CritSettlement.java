@@ -2,6 +2,7 @@ package com.xlxyvergil.fusedcritcore.combat;
 
 import com.xlxyvergil.fusedcritcore.FusedCritCore;
 import com.xlxyvergil.fusedcritcore.attribute.CoreAttributes;
+import com.xlxyvergil.fusedcritcore.event.CritParametersEvent;
 import com.xlxyvergil.fusedcritcore.event.CritSettledEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -73,12 +74,28 @@ public final class CritSettlement {
         LivingEntity target = event.getEntity();
         LivingEntity attacker = event.getSource().getEntity() instanceof LivingEntity a ? a : null;
 
-        int tier = tier(target, params[0]);
-        double multiplier = 1.0D + tier * (params[1] - 1.0D);
+        CritParametersEvent parameters = new CritParametersEvent(attacker, target, event.getSource(),
+                params[0], params[1], params[2]);
+        MinecraftForge.EVENT_BUS.post(parameters);
+        // Non-finite current inputs fall back to defaults after listeners have had a chance to repair them.
+        double chance = Double.isFinite(parameters.getCritChance()) ? parameters.getCritChance() : DEFAULT_CRIT_CHANCE;
+        double damage = Double.isFinite(parameters.getCritDamage()) ? parameters.getCritDamage() : DEFAULT_CRIT_DAMAGE;
+        chance = Math.max(0.0D, chance);
+        damage = Math.max(1.0D, damage);
+        int tier = tier(target, chance);
+        double multiplier = 1.0D + tier * (damage - 1.0D);
+        if (Double.isInfinite(multiplier)) {
+            multiplier = Math.copySign(Double.MAX_VALUE, multiplier);
+        }
         float original = event.getAmount();
 
         if (multiplier > 1.0D + 1.0E-6D) {
-            event.setAmount(original * (float) multiplier);
+            float result = original * (float) multiplier;
+            if (Float.isFinite(original) && !Float.isFinite(result)) {
+                double exact = original * multiplier;
+                result = (float) Math.max(-Float.MAX_VALUE, Math.min(Float.MAX_VALUE, exact));
+            }
+            event.setAmount(result);
         }
 
         // 登记本次结算结果，宿主在同一调用栈的伤害事件里按 DamageSource 取用
@@ -98,16 +115,16 @@ public final class CritSettlement {
             if (chance == null || damage == null) {
                 return null;
             }
-            return new double[]{chance.getValue(), damage.getValue()};
+            return new double[]{chance.getValue(), damage.getValue(), chance.getBaseValue()};
         }
-        return new double[]{DEFAULT_CRIT_CHANCE, DEFAULT_CRIT_DAMAGE};
+        return new double[]{DEFAULT_CRIT_CHANCE, DEFAULT_CRIT_DAMAGE, DEFAULT_CRIT_CHANCE};
     }
 
     // 计算暴击等级：tier = floor(crit_chance)，小数部分以概率升一级
     private static int tier(LivingEntity target, double critChance) {
         int tier = (int) Math.floor(critChance);
         double frac = critChance - tier;
-        if (target.getRandom().nextDouble() < frac) {
+        if (target.getRandom().nextDouble() < frac && tier < Integer.MAX_VALUE) {
             tier++;
         }
         return tier;
